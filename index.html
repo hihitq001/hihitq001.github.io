@@ -124,7 +124,6 @@
     .gift-card:nth-child(5), .gift-card:nth-child(10) { background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,240,184,.78)); }
 
     .gift-card:hover {
-      transform: translateY(-8px) rotate(-1deg);
       box-shadow: 0 24px 55px rgba(103,87,133,.2);
     }
 
@@ -277,11 +276,6 @@
     .big-gift {
       font-size: clamp(112px, 20vw, 170px);
       filter: drop-shadow(0 18px 18px rgba(107,91,128,.15));
-      animation: floatGift 3s ease-in-out infinite;
-    }
-
-    @keyframes floatGift {
-      50% { transform: translateY(-12px) rotate(3deg); }
     }
 
     .detail-copy { text-align: left; }
@@ -359,7 +353,7 @@
   <main class="screen" id="giftScreen">
     <section class="intro">
       <div class="eyebrow">✦ Một hộp quà nhỏ dành cho em ✦</div>
-      <h1>10 điều may mắn</h1>
+      <h1>CHÚC EM THI TỐT</h1>
       <p class="subtitle">Em đã cố gắng rất nhiều rồi. Hãy chọn một hộp quà, dừng lại một nhịp và nhận cho mình một lời chúc nhé.</p>
       <div class="gift-grid" id="giftGrid"></div>
     </section>
@@ -441,7 +435,7 @@
         note: "Pin đầy 100% cho đầu óc em ⚡"
       },
       {
-        name: "Cú vũ",
+        name: "Cổ vũ",
         gift: "🎧",
         giftBox: "#c9aee1",
         lid: "#b99bd3",
