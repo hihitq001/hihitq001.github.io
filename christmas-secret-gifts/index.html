@@ -273,7 +273,7 @@
       <h1 class="title">Christmas <span>Secret</span><br>Gifts</h1>
       <div class="rule"></div>
       <p class="intro">
-        Đêm Giáng sinh có 10 món quà bí mật đang chờ bạn.<br>
+        Đêm Giáng sinh có 10 món quà bí mật đang chờ em.<br>
         Hãy chọn thật kỹ nhé — mỗi người chỉ có một lượt mở quà!
       </p>
       <div class="gifts" id="gifts" aria-label="10 hộp quà"></div>
@@ -287,9 +287,9 @@
       <div class="ornament">✦ 🎄 ✦</div>
       <div class="eyebrow">YOUR CHRISTMAS SURPRISE</div>
       <h2 id="wishTitle">A gift for you</h2>
-      <p id="wishText">Chúc bạn một mùa Giáng sinh thật ấm áp!</p>
+      <p id="wishText">Chúc em một mùa Giáng sinh thật ấm áp!</p>
       <div class="amount" id="amount"></div>
-      <div class="qrbox"><img src="qr.png" alt="Mã QR Techcombank"></div>
+      <div class="qrbox"><img src="qr.png" alt="Mã QR thanh toán"></div>
       <p class="qrnote">Quét mã bằng ứng dụng ngân hàng. Vui lòng kiểm tra người nhận và số tiền trong ứng dụng trước khi xác nhận giao dịch.</p>
       <button class="close" id="closeResult" type="button">Đóng món quà</button>
     </div>
@@ -299,22 +299,22 @@
     <div class="panel">
       <div class="ornament">🎁</div>
       <h2 id="lockedTitle">Lượt chọn đã được sử dụng</h2>
-      <p>Bạn đã mở món quà của mình rồi. Chúc bạn một mùa Giáng sinh an lành! ❤️</p>
+      <p>Em đã mở món quà của mình rồi. Chúc em một mùa Giáng sinh an lành! ❤️</p>
       <button class="close" id="closeLocked" type="button">Đóng</button>
     </div>
   </div>
 
   <script>
     const gifts = [
-      { amount: 10000, title: "Một chút ngọt ngào", text: "Mong niềm vui bé xinh này làm ngày hôm nay của bạn thêm rực rỡ." },
-      { amount: 20000, title: "A tiny Christmas wish", text: "Chúc bạn luôn gặp những điều dịu dàng và bất ngờ đáng yêu." },
-      { amount: 30000, title: "Món quà ấm áp", text: "Mong mùa đông này luôn có thật nhiều lý do để bạn mỉm cười." },
-      { amount: 40000, title: "Little star", text: "Chúc những dự định của bạn đều lấp lánh theo cách riêng." },
-      { amount: 50000, title: "Một điều bất ngờ", text: "Cảm ơn bạn đã làm thế giới quanh mình vui hơn một chút." },
-      { amount: 60000, title: "Christmas sparkle", text: "Chúc bạn có một mùa lễ hội đầy ắp tiếng cười và yêu thương." },
-      { amount: 70000, title: "A warm hug in a box", text: "Mong mọi điều tốt đẹp sẽ nhẹ nhàng tìm đến bạn." },
-      { amount: 80000, title: "Điều ước mùa đông", text: "Chúc bạn đủ bình yên để tận hưởng và đủ can đảm để mơ lớn." },
-      { amount: 90000, title: "Golden moment", text: "Mong năm mới của bạn có nhiều khoảnh khắc thật đáng nhớ." },
+      { amount: 10000, title: "Một chút ngọt ngào", text: "Mong niềm vui bé xinh này làm ngày hôm nay của em thêm rực rỡ." },
+      { amount: 20000, title: "A tiny Christmas wish", text: "Chúc em luôn gặp những điều dịu dàng và bất ngờ đáng yêu." },
+      { amount: 30000, title: "Món quà ấm áp", text: "Mong mùa đông này luôn có thật nhiều lý do để em mỉm cười." },
+      { amount: 40000, title: "Little star", text: "Chúc những dự định của em đều lấp lánh theo cách riêng." },
+      { amount: 50000, title: "Một điều bất ngờ", text: "Cảm ơn em đã làm thế giới quanh mình vui hơn một chút." },
+      { amount: 60000, title: "Christmas sparkle", text: "Chúc em có một mùa lễ hội đầy ắp tiếng cười và yêu thương." },
+      { amount: 70000, title: "A warm hug in a box", text: "Mong mọi điều tốt đẹp sẽ nhẹ nhàng tìm đến em." },
+      { amount: 80000, title: "Điều ước mùa đông", text: "Chúc em đủ bình yên để tận hưởng và đủ can đảm để mơ lớn." },
+      { amount: 90000, title: "Golden moment", text: "Mong năm mới của em có nhiều khoảnh khắc thật đáng nhớ." },
       { amount: 100000, title: "The special one", text: "Một món quà nhỏ dành cho một người thật đặc biệt. Merry Christmas!" }
     ];
 
@@ -368,7 +368,7 @@
         giftGrid.appendChild(button);
       });
       if (claimed) {
-        document.getElementById("hint").textContent = "Món quà của bạn đã được mở.";
+        document.getElementById("hint").textContent = "Món quà của em đã được mở.";
       }
     }
 
@@ -387,7 +387,7 @@
       document.getElementById("wishText").textContent = gift.text;
       document.getElementById("amount").textContent = gift.amount.toLocaleString("vi-VN") + "đ";
       document.querySelectorAll(".gift").forEach(button => { button.disabled = true; });
-      document.getElementById("hint").textContent = "Bạn đã sử dụng lượt chọn duy nhất của mình.";
+      document.getElementById("hint").textContent = "Em đã sử dụng lượt chọn duy nhất của mình.";
       resultModal.classList.add("show");
     }
 
