@@ -318,8 +318,9 @@
       { amount: 100000, title: "The special one", text: "Một món quà nhỏ dành cho một người thật đặc biệt. Merry Christmas!" }
     ];
 
-    const CLAIM_KEY = "christmas_secret_gifts_claim_v1";
-    const ORDER_KEY = "christmas_secret_gifts_order_v1";
+    const roundId = new URLSearchParams(window.location.search).get("round") || "default";
+    const CLAIM_KEY = `christmas_secret_gifts_claim_v1:${roundId}`;
+    const ORDER_KEY = `christmas_secret_gifts_order_v1:${roundId}`;
     const giftGrid = document.getElementById("gifts");
     const resultModal = document.getElementById("resultModal");
     const lockedModal = document.getElementById("lockedModal");
