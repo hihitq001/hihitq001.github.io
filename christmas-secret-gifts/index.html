@@ -289,8 +289,8 @@
       <h2 id="wishTitle">A gift for you</h2>
       <p id="wishText">Chúc em một mùa Giáng sinh thật ấm áp!</p>
       <div class="amount" id="amount"></div>
-      <div class="qrbox"><img src="qr.png" alt="Mã QR thanh toán"></div>
-      <p class="qrnote">Quét mã bằng ứng dụng ngân hàng. Vui lòng kiểm tra người nhận và số tiền trong ứng dụng trước khi xác nhận giao dịch.</p>
+      <div class="qrbox" id="qrbox"><img src="qr.png" alt="Mã QR thanh toán"></div>
+      <p class="qrnote" id="qrnote">Quét mã bằng ứng dụng ngân hàng. Vui lòng kiểm tra người nhận và số tiền trong ứng dụng trước khi xác nhận giao dịch.</p>
       <button class="close" id="closeResult" type="button">Đóng món quà</button>
     </div>
   </div>
@@ -319,11 +319,16 @@
     ];
 
     const roundId = new URLSearchParams(window.location.search).get("round") || "default";
+    const hideQr = roundId.endsWith("-noqr");
     const CLAIM_KEY = `christmas_secret_gifts_claim_v1:${roundId}`;
     const ORDER_KEY = `christmas_secret_gifts_order_v1:${roundId}`;
     const giftGrid = document.getElementById("gifts");
     const resultModal = document.getElementById("resultModal");
     const lockedModal = document.getElementById("lockedModal");
+    if (hideQr) {
+      document.getElementById("qrbox").hidden = true;
+      document.getElementById("qrnote").hidden = true;
+    }
 
     function shuffledOrder() {
       const order = gifts.map((_, index) => index);
