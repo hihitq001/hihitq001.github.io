@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b35">
+  <title>Christmas Secret Gifts</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --deep: #102b35;
+      --green: #174b3d;
+      --gold: #f4d58a;
+      --cream: #fff8e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 5%, #28604c 0, transparent 42%),
+        linear-gradient(160deg, #102b35, #081a22 76%);
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .7;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 220px 180px, #fff, transparent);
+      background-size: 260px 220px;
+      animation: snow 12s linear infinite;
+    }
+
+    @keyframes snow { to { background-position: 0 220px; } }
+
+    .scene {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 42px 18px 55px;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(980px, 100%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font: 600 11px Arial, sans-serif;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      margin: 14px 0;
+      color: #fff7e9;
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.02;
+      text-shadow: 0 4px 24px #06151b;
+    }
+
+    .title span { color: var(--gold); font-style: italic; }
+
+    .intro {
+      max-width: 560px;
+      margin: 0 auto 25px;
+      color: #f6ead7;
+      font: 15px/1.7 Arial, sans-serif;
+    }
+
+    .rule {
+      width: 110px;
+      height: 1px;
+      margin: 20px auto 25px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gifts {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(10px, 2.5vw, 24px);
+      max-width: 760px;
+      margin: 28px auto 0;
+    }
+
+    .gift {
+      min-height: 142px;
+      padding: 16px 8px 13px;
+      border: 1px solid #f4d58a77;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(145deg, #ffffff1f, #0823257a);
+      box-shadow: 0 10px 30px #06182066;
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+
+    .gift:hover:not(:disabled) {
+      transform: translateY(-8px) rotate(-1deg);
+      background: #ffffff33;
+      box-shadow: 0 14px 35px #061820aa, 0 0 20px #f4d58a33;
+    }
+
+    .gift:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      filter: grayscale(.6);
+    }
+
+    .gift .box {
+      display: block;
+      font-size: 48px;
+      filter: drop-shadow(0 7px 5px #071a1c88);
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    .gift:nth-child(2n) .box { animation-delay: .5s; }
+    .gift:nth-child(3n) .box { animation-delay: 1s; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+
+    .gift small {
+      display: block;
+      margin-top: 8px;
+      color: var(--gold);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .18em;
+    }
+
+    .hint {
+      margin-top: 24px;
+      color: #f7e8ca;
+      font: 12px Arial, sans-serif;
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: #e9d9bd99;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #030e13d6;
+      backdrop-filter: blur(9px);
+    }
+
+    .modal.show { display: flex; }
+
+    .panel {
+      width: min(470px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      padding: 28px 24px 25px;
+      border: 1px solid #d8b76d88;
+      border-radius: 24px;
+      background: linear-gradient(155deg, var(--green), var(--deep) 65%, #641f2b);
+      box-shadow: 0 25px 90px #0009;
+      text-align: center;
+      animation: pop .4s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    @keyframes pop {
+      from { transform: translateY(20px) scale(.94); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+
+    .ornament { font-size: 30px; }
+
+    .panel h2 {
+      margin: 10px 0;
+      color: var(--gold);
+      font-size: 32px;
+    }
+
+    .panel p {
+      color: #f8eddb;
+      font: 14px/1.6 Arial, sans-serif;
+    }
+
+    .amount {
+      margin: 12px 0 16px;
+      color: #fff4d5;
+      font-size: 42px;
+      font-weight: bold;
+    }
+
+    .qrbox {
+      width: min(250px, 100%);
+      aspect-ratio: 1;
+      margin: 18px auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .qrbox img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qrnote {
+      max-width: 330px;
+      margin: 12px auto;
+      color: #e8d8bd;
+      font: 11px/1.5 Arial, sans-serif;
+    }
+
+    .close {
+      margin-top: 8px;
+      padding: 12px 22px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      color: #fff3d9;
+      background: transparent;
+      font: 13px Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .close:hover { background: #ffffff18; }
+    .locked { display: none; }
+    .locked.show { display: flex; }
+    .locked .panel { padding: 35px 25px; }
+
+    @media (max-width: 620px) {
+      .scene { padding: 35px 12px; }
+      .gifts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 390px;
+        gap: 12px;
+      }
+      .gift { min-height: 120px; }
+      .gift .box { font-size: 42px; }
+      .gift:last-child {
+        grid-column: 1 / -1;
+        max-width: calc(50% - 6px);
+        justify-self: center;
+      }
+      .title { font-size: 43px; }
+      .intro { font-size: 13px; }
+      .panel { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main class="scene">
+    <div class="wrap">
+      <div class="eyebrow">✦ A little magic for you ✦</div>
+      <h1 class="title">Christmas <span>Secret</span><br>Gifts</h1>
+      <div class="rule"></div>
+      <p class="intro">
+        Đêm Giáng sinh có 10 món quà bí mật đang chờ bạn.<br>
+        Hãy chọn thật kỹ nhé — mỗi người chỉ có một lượt mở quà!
+      </p>
+      <div class="gifts" id="gifts" aria-label="10 hộp quà"></div>
+      <p class="hint" id="hint">Chạm vào một hộp quà để khám phá bất ngờ bên trong ✨</p>
+      <div class="footer">MADE WITH A LITTLE CHRISTMAS MAGIC · 2026</div>
+    </div>
+  </main>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+    <div class="panel">
+      <div class="ornament">✦ 🎄 ✦</div>
+      <div class="eyebrow">YOUR CHRISTMAS SURPRISE</div>
+      <h2 id="wishTitle">A gift for you</h2>
+      <p id="wishText">Chúc bạn một mùa Giáng sinh thật ấm áp!</p>
+      <div class="amount" id="amount"></div>
+      <div class="qrbox"><img src="qr.png" alt="Mã QR Techcombank"></div>
+      <p class="qrnote">Quét mã bằng ứng dụng ngân hàng. Vui lòng kiểm tra người nhận và số tiền trong ứng dụng trước khi xác nhận giao dịch.</p>
+      <button class="close" id="closeResult" type="button">Đóng món quà</button>
+    </div>
+  </div>
+
+  <div class="modal locked" id="lockedModal" role="dialog" aria-modal="true" aria-labelledby="lockedTitle">
+    <div class="panel">
+      <div class="ornament">🎁</div>
+      <h2 id="lockedTitle">Lượt chọn đã được sử dụng</h2>
+      <p>Bạn đã mở món quà của mình rồi. Chúc bạn một mùa Giáng sinh an lành! ❤️</p>
+      <button class="close" id="closeLocked" type="button">Đóng</button>
+    </div>
+  </div>
+
+  <script>
+    const gifts = [
+      { amount: 10000, title: "Một chút ngọt ngào", text: "Mong niềm vui bé xinh này làm ngày hôm nay của bạn thêm rực rỡ." },
+      { amount: 20000, title: "A tiny Christmas wish", text: "Chúc bạn luôn gặp những điều dịu dàng và bất ngờ đáng yêu." },
+      { amount: 30000, title: "Món quà ấm áp", text: "Mong mùa đông này luôn có thật nhiều lý do để bạn mỉm cười." },
+      { amount: 40000, title: "Little star", text: "Chúc những dự định của bạn đều lấp lánh theo cách riêng." },
+      { amount: 50000, title: "Một điều bất ngờ", text: "Cảm ơn bạn đã làm thế giới quanh mình vui hơn một chút." },
+      { amount: 60000, title: "Christmas sparkle", text: "Chúc bạn có một mùa lễ hội đầy ắp tiếng cười và yêu thương." },
+      { amount: 70000, title: "A warm hug in a box", text: "Mong mọi điều tốt đẹp sẽ nhẹ nhàng tìm đến bạn." },
+      { amount: 80000, title: "Điều ước mùa đông", text: "Chúc bạn đủ bình yên để tận hưởng và đủ can đảm để mơ lớn." },
+      { amount: 90000, title: "Golden moment", text: "Mong năm mới của bạn có nhiều khoảnh khắc thật đáng nhớ." },
+      { amount: 100000, title: "The special one", text: "Một món quà nhỏ dành cho một người thật đặc biệt. Merry Christmas!" }
+    ];
+
+    const CLAIM_KEY = "christmas_secret_gifts_claim_v1";
+    const ORDER_KEY = "christmas_secret_gifts_order_v1";
+    const giftGrid = document.getElementById("gifts");
+    const resultModal = document.getElementById("resultModal");
+    const lockedModal = document.getElementById("lockedModal");
+
+    function shuffledOrder() {
+      const order = gifts.map((_, index) => index);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      return order;
+    }
+
+    function getOrder() {
+      const saved = localStorage.getItem(ORDER_KEY);
+      if (saved) {
+        try {
+          const order = JSON.parse(saved);
+          if (Array.isArray(order) && order.length === gifts.length &&
+              new Set(order).size === gifts.length &&
+              order.every(index => Number.isInteger(index) && index >= 0 && index < gifts.length)) {
+            return order;
+          }
+        } catch {
+          // Create a fresh order if saved data is malformed.
+        }
+      }
+      const order = shuffledOrder();
+      localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+      return order;
+    }
+
+    const order = getOrder();
+
+    function render() {
+      const claimed = localStorage.getItem(CLAIM_KEY);
+      giftGrid.replaceChildren();
+      order.forEach((giftIndex, position) => {
+        const button = document.createElement("button");
+        button.className = "gift";
+        button.type = "button";
+        button.disabled = Boolean(claimed);
+        button.innerHTML = `<span class="box">${["🎁", "🎀", "🎄", "🎁", "🧧"][position % 5]}</span><small>GIFT ${String(position + 1).padStart(2, "0")}</small>`;
+        button.addEventListener("click", () => choose(giftIndex));
+        giftGrid.appendChild(button);
+      });
+      if (claimed) {
+        document.getElementById("hint").textContent = "Món quà của bạn đã được mở.";
+      }
+    }
+
+    function choose(index) {
+      if (localStorage.getItem(CLAIM_KEY)) {
+        lockedModal.classList.add("show");
+        return;
+      }
+      localStorage.setItem(CLAIM_KEY, JSON.stringify({
+        giftIndex: index,
+        at: new Date().toISOString()
+      }));
+
+      const gift = gifts[index];
+      document.getElementById("wishTitle").textContent = gift.title;
+      document.getElementById("wishText").textContent = gift.text;
+      document.getElementById("amount").textContent = gift.amount.toLocaleString("vi-VN") + "đ";
+      document.querySelectorAll(".gift").forEach(button => { button.disabled = true; });
+      document.getElementById("hint").textContent = "Bạn đã sử dụng lượt chọn duy nhất của mình.";
+      resultModal.classList.add("show");
+    }
+
+    document.getElementById("closeResult").addEventListener("click", () => resultModal.classList.remove("show"));
+    document.getElementById("closeLocked").addEventListener("click", () => lockedModal.classList.remove("show"));
+    resultModal.addEventListener("click", event => {
+      if (event.target === resultModal) resultModal.classList.remove("show");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        resultModal.classList.remove("show");
+        lockedModal.classList.remove("show");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
